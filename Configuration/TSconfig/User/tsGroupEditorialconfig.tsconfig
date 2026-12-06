@@ -1,55 +1,49 @@
+####################################################
+# User TSconfig der Benutzergruppe Redaktoren (id = 2)
+# Erbt die Defaults aus tsGlobalSettingsAllConfig.tsconfig
+# Geladen via EXT:generic_lib/Configuration/user.tsconfig
+#
+# WICHTIG: Eigenschaften aus dem Page TSconfig (TCEFORM, TCAdefaults,
+# TCEMAIN, mod, RTE ...) wirken im User TSconfig nur mit dem Prefix "page."
+# Sie sind unten im page { }-Block gebündelt.
+####################################################
+
+
 # Check Condition is given: belongs to Usergroup Redaktoren (id = 2)
 # Otherwise ignore (Admin Users)
 ##############################################################################
-[usergroup("2")]
+[2 in backend.user.userGroupIds && !backend.user.isAdmin]
 
+
+
+
+# --------------------------------------------------
+# Generic User TSconfig
+# --------------------------------------------------
 
 # General
 #################
 setup {
-	default {
-		condensedMode = 0
-		extendedView = 1
-	}
-	override {
-		condensedMode = 0
-		extendedView = 1
-		rteCleanPasteBehaviour = plainText
-	}
-	
+	default.extendedView = 1
+	override.extendedView = 1	
 }
 
 options {
-
 	pageTree {
-		# Shows the user db mount path above the mount itself (useful if you work a lot with user db mounts)
-		showPathAboveMounts = 0
 
-		# Shows the page id as a prefix of the title
-		showPageIdWithTitle = 0
+		label.1.color = #f2f2e0
+		label.1.label = foo
 
-		# Shows the navigation title instead of the title if available
-		showNavTitle = 1
-
-		# Disables the left click on an icon that opens the contextmenu
-		disableIconLinkToContextmenu = 0
-
-		# Disable the filter feature in the top panel
-		hideFilter = 1
-
-		# Shows the domain name as a suffix of the title if available
-		showDomainNameWithTitle = 1
-
-		#  List of pages with a dedicated color for permanent highlighting in the tree
-		backgroundColor.1=#f2f2e0
-		backgroundColor.2=#f4f400
+		label.2.color = #f4f400
+		label.2.label = bar
 	}
-
 }
 
 
 
-# um PageTS zu überschreiben, prepend page Objekt
+# --------------------------------------------------
+# Page TSconfig Overrides (page.*)
+# --------------------------------------------------
 page {
 	
 	TCEFORM.fe_users {
@@ -317,10 +311,6 @@ page {
 		content_elements.disabled = 0
 
 	}
-	
-	
-	
-
 }
 
 

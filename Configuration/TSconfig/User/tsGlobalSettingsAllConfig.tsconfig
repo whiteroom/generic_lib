@@ -1,9 +1,18 @@
 ####################################################
-# TS-Config der Benutzergruppe _globalSettingsForAll
-# ONLY DEFAULTS here          ######################
-# everything else in Usergroup = 2 (Redaktoren) ####
+# User TSconfig der Benutzergruppe _globalSettingsForAll (id = 1)
+# ONLY DEFAULTS here
+# Alles andere in tsGroupEditorialconfig.tsconfig (Redaktoren)
+# Geladen via EXT:generic_lib/Configuration/user.tsconfig
+#
+# WICHTIG: Eigenschaften aus dem Page TSconfig (TCEFORM, TCAdefaults,
+# TCEMAIN, mod, RTE ...) wirken im User TSconfig nur mit dem Prefix "page."
 ####################################################
 
+
+# Check Condition is given: belongs to Usergroup _globalSettingsForAll (id = 1)
+# Otherwise ignore (Admin Users)
+##############################################################################
+[1 in backend.user.userGroupIds]
 
 options {
 	pageTree {
@@ -13,18 +22,6 @@ options {
 	
 	#showDuplicate = 1
 	showDuplicate.tt_content = 1
-}
-# Check Condition is given: belongs to Usergroup _globalSettingsForAll (id = 1)
-# Otherwise ignore (Admin Users)
-##############################################################################
-[usergroup("1")]
-
-
-options {
-
-
-	# Allow creation of new folders in Element Browser
-	createFoldersInEB = 1
 
 	# No alert box ad type change
 	alertPopups = 254
@@ -33,9 +30,11 @@ options {
 	clearCache.all = 1
 }
 
+# --------------------------------------------------
+# Page TSconfig Overrides (page.*)
+# --------------------------------------------------
 page {
 
-			
 	TCEFORM.pages {
 		alias.disabled = 1
 		categories.disabled = 1
@@ -48,9 +47,7 @@ page {
 	}
 	
 	TCAdefaults.tt_content {
-	    
 	    #overriding pageTSconfig settings here	
-	
 	}
 
 }

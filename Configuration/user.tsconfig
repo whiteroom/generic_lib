@@ -1,0 +1,2 @@
+@import 'EXT:generic_lib/Configuration/TSconfig/User/tsGlobalSettingsAllConfig.tsconfig'
+@import 'EXT:generic_lib/Configuration/TSconfig/User/tsGroupEditorialconfig.tsconfig'
